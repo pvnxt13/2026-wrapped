@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 Wrapped – Our Little Scrapbook</title>
+<meta name="claude:search" content="A midnight scrapbook of 2026 memories. Scroll through taped photos and polaroids, play the song on a spinning vinyl, and scratch open a promise.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1030;--ink:#05060f;--rose:#d99aab;--lav:#b7a6e3;--silver:#cfd3e6;--paper:#f3ecef;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:linear-gradient(var(--ink),var(--night) 30%,#1b1440 70%,var(--ink));color:var(--silver);font:500 1.2rem/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+section{position:relative;max-width:900px;margin:auto;padding:4rem 1.25rem;text-align:center}
+h1,h2,.hand,figcaption,button{font-family:Caveat,cursive}
+h1{font-size:clamp(3.6rem,17vw,7rem);line-height:1;color:var(--paper);text-shadow:0 0 24px var(--lav)}
+h2{font-size:2.6rem;color:var(--rose);line-height:1.1;margin-bottom:2rem}
+.hero{min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+#disc{width:min(60vw,230px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,var(--rose) 0 22%,transparent 23%),repeating-radial-gradient(circle,#06060b 0 3px,#20203a 4px 5px);box-shadow:0 0 40px #b7a6e377;animation:spin 5s linear infinite paused;color:var(--ink);font-size:1.7rem;font-weight:700}
+.playing #disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cue{animation:bob 2s ease-in-out infinite;color:var(--lav)}
+@keyframes bob{50%{transform:translateY(8px)}}
+figure{position:relative;width:min(100%,360px);margin:0 auto;background:var(--paper);color:#2a2142;padding:12px 12px 8px;box-shadow:0 16px 36px #0009;rotate:-2.5deg}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:1.55rem;line-height:1.15;padding:.5rem .2rem}
+figure::before{content:"";position:absolute;width:96px;height:26px;background:#d99aab99;top:-13px;left:calc(50% - 48px);rotate:3deg;z-index:1}
+figure.r{rotate:2.5deg}
+figure.bow::before{content:"🎀";background:none;font-size:2.3rem;top:-26px;text-align:center}
+figure.moon{background:#171a42;color:var(--paper);border:1px solid var(--silver);rotate:0deg;border-radius:180px 180px 4px 4px}
+figure.moon img{border-radius:170px 170px 0 0}
+figure.moon::before{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
+.pair figure{padding:7px 7px 4px}.pair figure+figure{margin-top:3.5rem}.pair figcaption{font-size:1.2rem}
+.pair figure::before{width:56px;left:calc(50% - 28px)}
+.js .reveal{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s,transform .9s}
+.js .reveal.in{opacity:1;transform:none}
+.letter{position:relative;background:var(--paper);color:#2a2142;max-width:460px;margin:auto;padding:2.5rem 1.4rem 3rem;border-radius:4px;box-shadow:0 0 40px #d99aab55}
+.letter h2{color:#8a3f5c;margin-bottom:1rem}
+.scratch{position:relative;min-height:190px;display:grid;place-items:center;padding:1rem;border:1px dashed #8a3f5c}
+.scratch p{font:500 1.7rem/1.3 Caveat,cursive;white-space:pre-line}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .7s}
+.seal{position:absolute;bottom:-28px;left:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4607f,#6d2441);color:var(--paper);display:grid;place-items:center;font-size:1.6rem}
+.link{background:none;border:0;color:#8a3f5c;font-size:1.3rem;text-decoration:underline;margin-top:.8rem;cursor:pointer}
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;border:1px solid var(--lav);background:#0d1030dd;color:var(--paper);border-radius:30px;padding:.4rem 1rem;font-size:1.3rem;cursor:pointer}
+.end{min-height:90svh;display:grid;place-content:center;gap:1.5rem}
+.end p{font-size:clamp(2.4rem,10vw,4rem);line-height:1.15;color:var(--paper);text-shadow:0 0 22px var(--rose)}
+.spark{position:fixed;pointer-events:none;color:var(--silver);animation:float 7s ease-in-out infinite;opacity:0;z-index:2}
+@keyframes float{50%{opacity:.8;transform:translateY(-30px)}}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" hidden>🔊 Mute</button>
+
+<section class="hero">
+<div style="font-size:2.4rem">🎀</div>
+<h1>2026 Wrapped</h1>
+<p><i>A little collection of moments that meant everything.</i></p>
+<button id="disc" aria-label="Play or pause our song">▶ Play</button>
+<p class="hand" id="now">Tap the record for our song, Unke Andaaz ♡</p>
+<p class="hand cue">Scroll to unwrap our memories ↓</p>
+</section>
+
+<section><h2>Page one, where we run ✨</h2>
+<figure class="reveal"><img src="p1.jpg" alt="Couple running up a grassy hill with flowers"><figcaption>running wherever you're running</figcaption></figure></section>
+
+<section><h2>Long walks, soft light 🦋</h2><div class="pair">
+<figure class="reveal"><img src="p2.jpg" alt="Couple walking beside a lake"><figcaption>the path by the water</figcaption></figure>
+<figure class="r reveal"><img src="p5.jpg" alt="Couple walking through a meadow near mountains"><figcaption>lost in the tall grass</figcaption></figure></div></section>
+
+<section><h2>Hold on a little longer</h2>
+<figure class="r bow reveal"><img src="p3.jpg" alt="Couple hugging with dried flowers" loading="lazy"><figcaption>my safest place</figcaption></figure></section>
+
+<section><h2>Flowers and sunshine 🌼</h2>
+<figure class="reveal"><img src="p4.jpg" alt="Couple holding hands with a bouquet" loading="lazy"><figcaption>your hand, my favourite thing</figcaption></figure></section>
+
+<section><h2>Under the same moon 🌙</h2>
+<figure class="moon reveal"><img src="p7.jpg" alt="Couple looking at an orange moon over the water" loading="lazy"><figcaption>we didn't need to say much</figcaption></figure></section>
+
+<section><h2>Little love notes 💌</h2>
+<figure class="r reveal"><img src="p6.jpg" alt="Two polaroids with the words seni seviyorum" loading="lazy"><figcaption>seni seviyorum, I love you</figcaption></figure>
+<br><br><br>
+<figure class="bow reveal"><img src="p8.jpg" alt="Couple making a heart at sunset" loading="lazy"><figcaption>today, and all the tomorrows</figcaption></figure></section>
+
+<section><h2>Spin me around</h2>
+<figure class="reveal"><img src="p9.jpg" alt="Man lifting and spinning a woman in a field" loading="lazy"><figcaption>the world went blurry, you didn't</figcaption></figure></section>
+
+<section><h2>One last dance 🤍</h2>
+<figure class="r reveal"><img src="p10.jpg" alt="Couple dancing on a street at night" loading="lazy"><figcaption>no music needed (but we have some)</figcaption></figure></section>
+
+<section><div class="letter reveal">
+<div style="font-size:2.2rem">🎀</div><h2>Our Scratch Promise</h2>
+<p class="hand">Scratch gently with your finger ♡</p>
+<div class="scratch"><p id="promise">Your Scratch Promise words
+will live right here ♡</p><canvas aria-hidden="true"></canvas></div>
+<button class="link" id="open">Open without scratching</button>
+<div class="seal">♥</div></div></section>
+
+<section class="end"><div style="font-size:3rem">🎀</div><p class="hand">Some memories deserve to stay forever.</p><div>✦ ♡ ✧ 🦋 ✧ ♡ ✦</div></section>
+
+<script>
+const song=document.getElementById('song'),mute=document.getElementById('mute'),disc=document.getElementById('disc');
+disc.onclick=()=>{if(song.paused){song.play().catch(()=>{document.getElementById('now').textContent='The song could not start. Tap the record again.'})}else song.pause()};
+song.onplay=()=>{document.body.classList.add('playing');disc.textContent='❚❚';mute.hidden=false};
+song.onpause=()=>{document.body.classList.remove('playing');disc.textContent='▶ Play'};
+mute.onclick=()=>{song.muted=!song.muted;mute.textContent=song.muted?'🔇 Unmute':'🔊 Mute'};
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=i%4?'✦':'♡';s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*96}%;font-size:${8+Math.random()*10}px;animation-delay:${Math.random()*7}s`;document.body.append(s)}
+const c=document.querySelector('canvas'),x=c.getContext('2d');let drawn=false,n=0;
+const done=()=>{c.style.opacity=0;c.style.pointerEvents='none'};
+function foil(){if(n)return;c.width=c.offsetWidth;c.height=c.offsetHeight;const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#b7a6e3');g.addColorStop(.5,'#e4e6f2');g.addColorStop(1,'#d99aab');x.globalCompositeOperation='source-over';x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.fillStyle='#2a2142';x.font='28px Caveat,cursive';x.textAlign='center';x.fillText('✨ a secret promise ✨',c.width/2,c.height/2)}
+foil();document.fonts&&document.fonts.ready.then(foil);addEventListener('resize',foil);
+function rub(e){if(!drawn)return;const r=c.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);x.fill();if(++n>70)done()}
+c.onpointerdown=e=>{drawn=true;c.setPointerCapture(e.pointerId);rub(e)};c.onpointermove=rub;c.onpointerup=c.onpointercancel=()=>drawn=false;
+document.getElementById('open').onclick=done;
+</script>
+</body></html>
